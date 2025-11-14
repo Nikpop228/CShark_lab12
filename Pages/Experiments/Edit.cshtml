@@ -1,0 +1,60 @@
+﻿@page
+@model CShark_lab12.Pages.Experiments.EditModel
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>Experiment</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Experiment.Id" />
+            <div class="form-group">
+                
+                <label asp-for="Experiment.Name" class="control-label"></label>
+                <input asp-for="Experiment.Name" class="form-control" />
+                <span asp-validation-for="Experiment.Name" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                
+                <label asp-for="Experiment.Description" class="control-label"></label>
+                <input asp-for="Experiment.Description" class="form-control" />
+                <span asp-validation-for="Experiment.Description" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                
+                <label asp-for="Experiment.DateOnly" class="control-label"></label>
+                <input asp-for="Experiment.DateOnly" class="form-control" />
+                <span asp-validation-for="Experiment.DateOnly" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                
+                <label asp-for="Experiment.RoomId" class="control-label"></label>
+                <input asp-for="Experiment.RoomId" class="form-control" />
+                <span asp-validation-for="Experiment.RoomId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                
+                <label asp-for="Experiment.EmployeeId" class="control-label"></label>
+                <input asp-for="Experiment.EmployeeId" class="form-control" />
+                <span asp-validation-for="Experiment.EmployeeId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-page="./Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

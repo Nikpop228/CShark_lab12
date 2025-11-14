@@ -1,0 +1,53 @@
+﻿@page
+@model CShark_lab12.Pages.Experiments.CreateModel
+
+        @{
+        ViewData["Title"] = "Create";
+        }
+        
+        <h1>Добавление эксперимента</h1>
+    <hr />
+    <div class="row">
+    <div class="col-md-4">
+    <form method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label>Название</label>
+                <input asp-for="Experiment.Name" class="form-control" />
+                <span asp-validation-for="Experiment.Name" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label>Описание</label>
+                <input asp-for="Experiment.Description" class="form-control" />
+                <span asp-validation-for="Experiment.Description" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label>Дата</label>
+                <input asp-for="Experiment.DateOnly" class="form-control" />
+                <span asp-validation-for="Experiment.DateOnly" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label>Помещение №</label>
+                <input asp-for="Experiment.RoomId" class="form-control" />
+                <span asp-validation-for="Experiment.RoomId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label>Исполнитель</label>
+                <input asp-for="Experiment.EmployeeId" class="form-control" />
+                <span asp-validation-for="Experiment.EmployeeId" class="text-danger"></span>
+            </div>
+            <br />
+            <div class="form-group">
+                <input type="submit" value="Добавить" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-page="Index">Назад</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

@@ -5,10 +5,10 @@ namespace CShark_lab12.Models
 {
     public class EFRepository<TEntity> : IRepository<TEntity> where TEntity : class
     {
-        DbContext _context;
+        private readonly LaboratoryContext _context;
         DbSet<TEntity> _dbSet;
 
-        public EFRepository(DbContext context)
+        public EFRepository(LaboratoryContext context)
         {
             _context = context;
             _dbSet = context.Set<TEntity>();
@@ -23,7 +23,7 @@ namespace CShark_lab12.Models
         {
             return _dbSet.AsNoTracking().Where(predicate).ToList();
         }
-        public TEntity FindById(int id)
+        public TEntity? FindById(int id)
         {
             return _dbSet.Find(id);
         }

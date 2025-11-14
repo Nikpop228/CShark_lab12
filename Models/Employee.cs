@@ -1,4 +1,6 @@
-﻿namespace CShark_lab12.Models
+﻿using System.ComponentModel.DataAnnotations.Schema;
+
+namespace CShark_lab12.Models
 {
     public class Employee
     {
@@ -6,6 +8,7 @@
         public string? Name { get; set; }
         public int? Age { get; set; } = 18;
         public string? Competence { get; set; }
-        public List<Experiment?> Experiments { get; set; } = new();
+        //public Experiment? Experiment { get; set; }
+        //public int? ExperimentId { get; set; }
     }
 }

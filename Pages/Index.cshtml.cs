@@ -3,9 +3,11 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace CShark_lab12.Pages
 {
+    [IgnoreAntiforgeryToken]
     public class IndexModel : PageModel
     {
         private readonly ILogger<IndexModel> _logger;
+        public string Message { get; private set; } = "";
 
         public IndexModel(ILogger<IndexModel> logger)
         {
